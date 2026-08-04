@@ -340,4 +340,18 @@ function finishGame(){
   }
 });
 
+// ---------- GERENCIAMENTO DE PROGRESSO SALVO ----------
+function saveQuizState() {
+  const state = {
+    order: order,
+    idx: idx,
+    score: score,
+    jogoEmAndamento: true
+  };
+  localStorage.setItem('colorquest_saved_quiz', JSON.stringify(state));
+  checkSavedQuiz();
+}
+
+
+
 }
