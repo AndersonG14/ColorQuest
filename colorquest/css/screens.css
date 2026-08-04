@@ -275,13 +275,6 @@ display:block;
 .opt-btn:hover:not(:disabled){ border-color: var(--blue); transform: translateY(-1px); }
 .opt-btn:focus-visible{ outline: 2px solid var(--blue); outline-offset: 2px; }
 .opt-btn:disabled{ cursor:default; }
-.opt-swatch{
-  width: 18px; height: 18px;
-  border-radius: 6px;
-  flex-shrink:0;
-  border: 1px solid rgba(255,255,255,0.15);
-}
-
 .opt-btn.correct{
   background: rgba(76,217,125,0.14);
   border-color: var(--green);

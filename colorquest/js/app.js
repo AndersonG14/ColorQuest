@@ -171,7 +171,7 @@ function loadQuestion(){
   q.options.forEach(opt=>{
     const btn = document.createElement('button');
     btn.className = 'opt-btn';
-    btn.innerHTML = `<span class="opt-swatch" style="background:${opt.color}"></span>${opt.label}`;
+    btn.textContent = opt.label;
     btn.onclick = () => selectAnswer(btn, opt, q);
     grid.appendChild(btn);
   });
