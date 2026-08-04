@@ -315,12 +315,19 @@ function finishGame(){
   }
 
   function responderPergunta(alternativaEscolhida) {
-    const estadoAtual = { 
+    const estadoAtual = {   
     perguntaAtual: perguntaAtual,
     pontuacao: pontuacao
     };
 
     localStorage.setItem('meuQuiz_progresso', JSON.stringify(estadoAtual));
   }
+
+  function finalizarQuiz() {
+    localStorage.removeItem('meuQuiz_progresso');
+
+  }
+
+  window.onload = carregarProgresso;
 
 }
