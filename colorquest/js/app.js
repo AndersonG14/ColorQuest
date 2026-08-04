@@ -358,6 +358,35 @@ function clearQuizState() {
   checkSavedQuiz();
 }
 
+function checkSavedQuiz() {
+  const saved = localStorage.getItem('colorquest_saved_quiz');
+  const btnResume = document.getElementById('btn-resume');
+  if (btnResume) {
+    btnResume.style.display = saved ? 'block' : 'none';
+  }
+}
+
+function resumeGame() {
+  const saved = localStorage.getItem('colorquest_saved_quiz');
+  if (!saved) return;
+
+  const state = JSON.parse(saved);
+  order = state.order;
+  idx = state.idx;
+  score = state.score;
+  jogoEmAndamento = true;
+
+  buildProgressTrack();
+  
+  // Re-preenche as barras do progresso já concluídas
+  const segs = document.querySelectorAll('.progress-seg');
+  for (let i = 0; i < idx; i++) {
+    if (segs[i]) segs[i].classList.add('filled');
+  }
+
+  show('quiz');
+  loadQuestion();
+}
 
 
 }
