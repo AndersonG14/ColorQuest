@@ -41,6 +41,7 @@ let timeLeft = 15;
 let answered = false;
 const QTIME = 15;
 const CIRC = 2 * Math.PI * 21;
+let jogoEmAndamento = false;
 
 // ---------- NAVEGAÇÃO ----------
 const screens = {
@@ -138,6 +139,7 @@ function changeSlide(dir){
 }
 
 function startGame(){
+  jogoEmAndamento = true;
   order = questions.map((q,i)=>i).sort(()=>Math.random()-0.5).slice(0, 10);
   idx = 0;
   score = 0;
@@ -271,6 +273,7 @@ function nextQuestion(){
 }
 
 function finishGame(){
+  jogoEmAndamento = false;
   show('result');
   const maxPossible = order.length * 15;
   const pct = Math.max(0, Math.min(100, Math.round((score / (order.length*10)) * 100)));
@@ -329,5 +332,12 @@ function finishGame(){
   }
 
   window.onload = carregarProgresso;
+
+  window.addEventListener('beforeunload', (event) => {
+  if (jogoEmAndamento) {
+    event.preventDefault();
+    event.returnValue = ''; 
+  }
+});
 
 }
