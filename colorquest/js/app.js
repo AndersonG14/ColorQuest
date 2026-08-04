@@ -352,6 +352,12 @@ function saveQuizState() {
   checkSavedQuiz();
 }
 
+function clearQuizState() {
+  localStorage.removeItem('colorquest_saved_quiz');
+  jogoEmAndamento = false;
+  checkSavedQuiz();
+}
+
 
 
 }
