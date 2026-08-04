@@ -294,4 +294,24 @@ function finishGame(){
   requestAnimationFrame(()=>{
     bar.style.strokeDashoffset = circ * (1 - pct/100);
   });
+
+
+  // ==========================================
+  // 1. CARREGAR O PROGRESSO (Logo ao abrir a página)
+  // ==========================================
+  let perguntaAtual = 0;
+  let pontuacao = 0;
+
+  function carregarProgresso() {
+    const progressoSalvo = localStorage.getItem('meuQuiz_progresso')
+    if (progressoSalvo) {
+      const progresso = JSON.parse(progressoSalvo);
+      perguntaAtual = progresso.perguntaAtual;
+      pontuacao = progresso.pontuacao;
+      console.log("Progresso recuperado! Voltando para a pergunts: " + perguntaAtual);
+    } else {
+      console.log("Novo jogo iniciado!");
+    }
+  }
+
 }
