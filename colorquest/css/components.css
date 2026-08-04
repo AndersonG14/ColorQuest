@@ -1,0 +1,115 @@
+/* Componentes reutilizáveis: Botões, Cards, App Frame */
+.app{
+  width: 100%;
+  max-width: 560px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: 0 30px 80px -20px rgba(0,0,0,0.6);
+  overflow: hidden;
+  position: relative;
+  min-height: 640px;
+  display:flex;
+  flex-direction:column;
+}
+
+.screen{
+  display:none;
+  flex-direction:column;
+  flex:1;
+  padding: 40px 36px;
+  animation: fadeIn .4s ease;
+}
+.screen.active{ display:flex; }
+
+@keyframes fadeIn{
+  from{ opacity:0; transform: translateY(8px); }
+  to{ opacity:1; transform: translateY(0); }
+}
+
+.btn-row{
+  display:flex;
+  flex-direction:column;
+  gap: 12px;
+  width: 100%;
+  max-width: 280px;
+}
+
+.btn{
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 14px 20px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform .15s ease, filter .15s ease;
+}
+.btn:hover{ transform: translateY(-2px); filter: brightness(1.08); }
+.btn:active{ transform: translateY(0); }
+.btn:focus-visible{ outline: 2px solid var(--blue); outline-offset: 3px; }
+
+.btn-primary{
+  background: linear-gradient(90deg, var(--orange), #ff9a5c);
+  color: #1a1008;
+}
+.btn-ghost{
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border);
+}
+.btn-ghost:hover{ border-color: var(--blue); }
+
+.btn-secondary{
+  background: var(--surface-2);
+  color: var(--text);
+  border-color: var(--border);
+}
+.btn-secondary:hover{ border-color: var(--orange); }
+
+.btn-icon{
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.btn-icon:hover{ border-color: var(--blue); }
+
+.footer-note{
+  text-align:center;
+  color: var(--text-dim);
+  font-size: 11px;
+  padding: 14px;
+  border-top: 1px solid var(--border);
+}
+
+
+.theme-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.08);
+  border-color: var(--blue);
+}
+

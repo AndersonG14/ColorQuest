@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ColorQuest</title>
+
+<!-- Fontes do Google -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+<!-- CSS Principal que importa os outros -->
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app">
+  <button class="btn-icon theme-toggle" id="btn-theme" aria-label="Alternar tema">☀️</button>
+  <!-- TELA INICIAL -->
+  <div class="screen active" id="screen-start">
+    <div class="wheel-hero" aria-hidden="true"></div>
+    <div class="brand">
+      <h1>ColorQuest</h1>
+      <p>Teste seus conhecimentos de Teoria das Cores<br>em um Quiz</p>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="btn-learn">Aprender</button>
+      <button class="btn btn-secondary" id="btn-play">Jogar</button>
+      <button class="btn btn-ghost" id="btn-howto">Como jogar</button>
+    </div>
+  </div>
+
+  <!-- TUTORIAL -->
+  <div class="screen" id="screen-tutorial">
+    <h2 style="margin-bottom:4px;">Como jogar</h2>
+    <p style="color:var(--text-dim); font-size:14px; margin-bottom:8px;">10 perguntas visuais sobre cores. Responda rápido para ganhar bônus.</p>
+    <div class="tutorial-steps">
+      <div class="tut-step">
+        <div class="tut-dot" style="background:var(--orange);">1</div>
+        <p><strong>Observe</strong>Cada pergunta mostra uma imagem, paleta ou círculo cromático.</p>
+      </div>
+      <div class="tut-step">
+        <div class="tut-dot" style="background:var(--blue);">2</div>
+        <p><strong>Responda</strong>Você tem 15 segundos por pergunta. Acertar vale +10 pontos.</p>
+      </div>
+      <div class="tut-step">
+        <div class="tut-dot" style="background:var(--violet);">3</div>
+        <p><strong>Bônus</strong>Responder em menos de 10 segundos soma +5 pontos extras.</p>
+      </div>
+      <div class="tut-step">
+        <div class="tut-dot" style="background:var(--green);">4</div>
+        <p><strong>Resultado</strong>Ao final, veja sua pontuação e seu título: Iniciante, Intermediário ou Mestre das Cores.</p>
+      </div>
+    </div>
+    <div class="btn-row" style="max-width:none; margin-top:auto;">
+      <button class="btn btn-primary" id="btn-start-from-tutorial">Começar quiz</button>
+      <button class="btn btn-ghost" id="btn-back-start">Voltar</button>
+    </div>
+  </div>
+
+  <!-- APRENDA (HUB DE MÓDULOS) -->
+  <div class="screen" id="screen-learn">
+    <div class="learn-head">
+      <div>
+        <h2>Aprenda</h2>
+        <p class="learn-sub">Estude cada módulo antes de ir para o quiz.</p>
+      </div>
+      <button class="btn-icon" id="btn-learn-back" aria-label="Voltar">←</button>
+    </div>
+
+    <div class="learn-progress">
+      <div class="learn-progress-label">
+        <span>Progresso</span>
+        <span class="mono" id="learn-progress-count">0/4 módulos</span>
+      </div>
+      <div class="learn-progress-track">
+        <div class="learn-progress-bar" id="learn-progress-bar"></div>
+      </div>
+    </div>
+
+    <div class="module-list" id="module-list"></div>
+
+    <button class="btn btn-primary" id="btn-goto-quiz-from-learn" style="margin-top:auto;">Ir para o quiz</button>
+  </div>
+
+  <!-- CONTEÚDO DO MÓDULO -->
+  <div class="screen" id="screen-module">
+    <div class="module-head">
+      <button class="btn-icon" id="btn-module-back" aria-label="Voltar">←</button>
+      <div class="module-head-title">
+        <span class="module-eyebrow" id="module-eyebrow">Módulo 1</span>
+        <h2 id="module-title">Cores Primárias e Secundárias</h2>
+      </div>
+    </div>
+
+    <div class="slide-dots" id="slide-dots"></div>
+
+    <div class="slide-body">
+      <div class="question-visual" id="module-visual"></div>
+      <h3 id="slide-title">—</h3>
+      <p id="slide-text" class="slide-text">—</p>
+    </div>
+
+    <div class="module-nav">
+      <button class="btn btn-ghost" id="btn-slide-prev">Anterior</button>
+      <button class="btn btn-primary" id="btn-slide-next">Próximo</button>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="screen" id="screen-quiz">
+    <div class="quiz-head">
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>Pergunta <span class="mono" id="q-current">1</span>/<span class="mono" id="q-total">10</span></span>
+          <span class="mono" id="q-score">0 pts</span>
+        </div>
+        <div class="progress-track" id="progress-track"></div>
+      </div>
+      <div class="timer-ring">
+        <svg width="52" height="52">
+          <circle class="timer-track" cx="26" cy="26" r="21"></circle>
+          <circle class="timer-bar" id="timer-bar" cx="26" cy="26" r="21"></circle>
+        </svg>
+        <div class="timer-num mono" id="timer-num">15</div>
+      </div>
+    </div>
+
+    <div class="question-visual" id="question-visual"></div>
+    <div class="question-text" id="question-text">Qual é a cor complementar do azul?</div>
+    <div class="options-grid" id="options-grid"></div>
+
+    <div class="feedback" id="feedback">
+      <div class="fb-icon" id="fb-icon">✔</div>
+      <div class="fb-text">
+        <strong id="fb-title">Correto!</strong>
+        <p id="fb-explain">O laranja é complementar ao azul.</p>
+      </div>
+      <div class="fb-points" id="fb-points">+10</div>
+    </div>
+
+    <button class="btn btn-primary next-btn" id="btn-next" style="display:none;">Próxima</button>
+  </div>
+
+  <!-- RESULTADO -->
+  <div class="screen" id="screen-result">
+    <div class="score-ring">
+      <svg width="176" height="176">
+        <defs>
+          <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ff7a3d"/>
+            <stop offset="55%" stop-color="#b266ff"/>
+            <stop offset="100%" stop-color="#3d9dff"/>
+          </linearGradient>
+        </defs>
+        <circle class="score-track" cx="88" cy="88" r="76"></circle>
+        <circle class="score-bar" id="score-bar" cx="88" cy="88" r="76"></circle>
+      </svg>
+      <div class="score-center">
+        <div class="score-num mono" id="score-num">0</div>
+        <div class="score-max">pontos</div>
+      </div>
+    </div>
+    <h2 class="result-title" id="result-title">Mestre das Cores</h2>
+    <div class="result-stars" id="result-stars">★★★★★</div>
+    <p class="result-tag" id="result-tag">Você domina os fundamentos da Teoria das Cores.</p>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="btn-again">Jogar novamente</button>
+      <button class="btn btn-ghost" id="btn-exit">Sair</button>
+    </div>
+  </div>
+
+  <div class="footer-note">ColorQuest · Aprenda Teoria das Cores</div>
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+/* Variáveis Globais e Reset */
+:root{
+  --bg: #14121a;
+  --surface: #1e1a28;
+  --surface-2: #262032;
+  --border: #352e42;
+  --text: #f5f1e8;
+  --text-dim: #a79eb8;
+  --orange: #ff7a3d;
+  --blue: #3d9dff;
+  --violet: #b266ff;
+  --green: #4cd97d;
+  --red: #ff5c5c;
+  --wheel: conic-gradient(from 0deg, #ff5c5c, #ff7a3d, #ffd23d, #4cd97d, #3d9dff, #b266ff, #ff5c9d, #ff5c5c);
+}
+
+*{ box-sizing: border-box; margin:0; padding:0; }
+
+html,body{
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+}
+
+body{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding: 24px;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(255,122,61,0.08), transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(61,157,255,0.08), transparent 40%);
+}
+
+h1,h2,h3, .display{
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.mono{
+  font-family: 'JetBrains Mono', monospace;
+}
+
+
+:root[data-theme="light"] {
+  --bg: #f4f2ee; 
+  --surface: #ffffff;
+  --surface-2: #f0ede6;
+  --border: #e0dcd5;
+  --text: #1a1523;
+  --text-dim: #6b6475;
+}
+
+  
+:root[data-theme="light"] .tut-dot {
+  color: #ffffff;
+}
+
+:root[data-theme="light"] .btn-primary {
+  color: #ffffff;
+}

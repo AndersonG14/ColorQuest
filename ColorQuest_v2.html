@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ColorQuest — Aprenda Teoria das Cores</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #14121a;
+    --surface: #1e1a28;
+    --surface-2: #262032;
+    --border: #352e42;
+    --text: #f5f1e8;
+    --text-dim: #a79eb8;
+    --orange: #ff7a3d;
+    --blue: #3d9dff;
+    --violet: #b266ff;
+    --green: #4cd97d;
+    --red: #ff5c5c;
+    --wheel: conic-gradient(from 0deg, #ff5c5c, #ff7a3d, #ffd23d, #4cd97d, #3d9dff, #b266ff, #ff5c9d, #ff5c5c);
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+
+  html,body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+  }
+
+  body{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding: 24px;
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(255,122,61,0.08), transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(61,157,255,0.08), transparent 40%);
+  }
+
+  h1,h2,h3, .display{
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  .mono{
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .app{
+    width: 100%;
+    max-width: 560px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    box-shadow: 0 30px 80px -20px rgba(0,0,0,0.6);
+    overflow: hidden;
+    position: relative;
+    min-height: 640px;
+    display:flex;
+    flex-direction:column;
+  }
+
+  .screen{
+    display:none;
+    flex-direction:column;
+    flex:1;
+    padding: 40px 36px;
+    animation: fadeIn .4s ease;
+  }
+  .screen.active{ display:flex; }
+
+  @keyframes fadeIn{
+    from{ opacity:0; transform: translateY(8px); }
+    to{ opacity:1; transform: translateY(0); }
+  }
+
+  /* ---------- TELA INICIAL ---------- */
+  #screen-start{
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    gap: 28px;
+  }
+
+  .wheel-hero{
+    width: 168px;
+    height: 168px;
+    border-radius: 50%;
+    background: var(--wheel);
+    position: relative;
+    box-shadow: 0 0 0 8px var(--surface-2), 0 20px 50px -10px rgba(255,122,61,0.35);
+    animation: spin 22s linear infinite;
+  }
+  .wheel-hero::after{
+    content:"";
+    position:absolute;
+    inset: 34%;
+    background: var(--surface);
+    border-radius:50%;
+  }
+  @keyframes spin{ to{ transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce){
+    .wheel-hero{ animation: none; }
+  }
+
+  .brand h1{
+    font-size: 40px;
+    letter-spacing: -0.02em;
+    background: linear-gradient(90deg, var(--orange), var(--violet) 60%, var(--blue));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .brand p{
+    color: var(--text-dim);
+    margin-top: 8px;
+    font-size: 15px;
+  }
+
+  .btn-row{
+    display:flex;
+    flex-direction:column;
+    gap: 12px;
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .btn{
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 14px 20px;
+    border-radius: 14px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform .15s ease, filter .15s ease;
+  }
+  .btn:hover{ transform: translateY(-2px); filter: brightness(1.08); }
+  .btn:active{ transform: translateY(0); }
+  .btn:focus-visible{ outline: 2px solid var(--blue); outline-offset: 3px; }
+
+  .btn-primary{
+    background: linear-gradient(90deg, var(--orange), #ff9a5c);
+    color: #1a1008;
+  }
+  .btn-ghost{
+    background: transparent;
+    color: var(--text);
+    border-color: var(--border);
+  }
+  .btn-ghost:hover{ border-color: var(--blue); }
+
+  .btn-secondary{
+    background: var(--surface-2);
+    color: var(--text);
+    border-color: var(--border);
+  }
+  .btn-secondary:hover{ border-color: var(--orange); }
+
+  /* ---------- TUTORIAL ---------- */
+  #screen-tutorial{ gap: 20px; }
+  .tutorial-steps{
+    display:flex;
+    flex-direction:column;
+    gap: 14px;
+    margin: 8px 0 24px;
+  }
+  .tut-step{
+    display:flex;
+    gap: 14px;
+    align-items:flex-start;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+  }
+  .tut-dot{
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono',monospace;
+    font-size: 12px;
+    font-weight:700;
+    color: #1a1008;
+  }
+  .tut-step p{ font-size: 14px; color: var(--text-dim); line-height:1.5; }
+  .tut-step strong{ color: var(--text); display:block; margin-bottom:2px; font-family:'Space Grotesk',sans-serif; }
+
+  /* ---------- APRENDA (HUB) ---------- */
+  #screen-learn{ gap: 18px; }
+
+  .learn-head{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap: 12px;
+  }
+  .learn-sub{ color: var(--text-dim); font-size: 13px; margin-top: 4px; }
+
+  .btn-icon{
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 16px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .btn-icon:hover{ border-color: var(--blue); }
+
+  .learn-progress-label{
+    display:flex; justify-content:space-between;
+    font-size: 12px; color: var(--text-dim); margin-bottom: 6px;
+  }
+  .learn-progress-label .mono{ color: var(--text); font-weight:700; }
+  .learn-progress-track{
+    height: 8px; border-radius: 999px;
+    background: var(--surface-2); overflow:hidden;
+  }
+  .learn-progress-bar{
+    height:100%; width:0%; border-radius:999px;
+    background: linear-gradient(90deg, var(--orange), var(--violet), var(--blue));
+    transition: width .5s ease;
+  }
+
+  .module-list{
+  display:flex; flex-direction:column; gap: 14px;   /* 10px → 14px: mais respiro entre os cards */
+  overflow-y:auto;
+}
+
+.module-card{
+  display:flex; align-items:center; gap: 16px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 22px;   /* 18px 20px → 20px 22px: card um pouco maior */
+  cursor:pointer;
+  text-align:left;
+  transition: border-color .15s ease, transform .15s ease;
+}
+
+.module-icon{
+  width: 52px; height: 52px; border-radius: 12px;   /* 48px → 52px */
+  display:flex; align-items:center; justify-content:center;
+  font-size: 24px; flex-shrink:0;                     /* 22px → 24px */
+}
+.module-info strong{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:18px;              /* 16.5px → 18px */
+  font-weight:700;             /* 600 → 700, mais peso */
+  color: var(--text);          /* NOVO: antes herdava a cor padrão do texto do body, sem forçar explicitamente */
+  display:block;
+  margin-bottom:6px;
+}
+.module-info span{
+  font-size: 14.5px;           /* 13.5px → 14.5px */
+  color: #ddd7ea;              /* #c9c2d9 → #ddd7ea: bem mais claro, mais próximo do branco */
+  line-height:1.55;
+  display:block;
+}
+  .module-check{
+    width: 26px; height:26px; border-radius:50%;
+    border: 1.5px solid var(--border);
+    display:flex; align-items:center; justify-content:center;
+    font-size: 13px; flex-shrink:0; color:transparent;
+  }
+  .module-card.done .module-check{ background: var(--green); border-color: var(--green); color:#0c1f12; }
+
+  /* ---------- MÓDULO (CONTEÚDO) ---------- */
+  #screen-module{ gap: 18px; }
+
+  .module-head{ display:flex; align-items:flex-start; gap: 12px; }
+  .module-eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size: 11px; color: var(--text-dim);
+    text-transform: uppercase; letter-spacing: .06em;
+  }
+  .module-head-title h2{ font-size: 19px; margin-top: 2px; }
+
+  .slide-dots{ display:flex; gap: 6px; }
+  .slide-dot{
+    width: 22px; height: 4px; border-radius: 999px;
+    background: var(--border);
+    transition: background .2s ease;
+  }
+  .slide-dot.active{ background: var(--orange); }
+  .slide-dot.done{ background: var(--text-dim); }
+
+  .slide-body{ display:flex; flex-direction:column; gap: 14px; flex:1; }
+  .slide-text{ color: var(--text-dim); font-size: 14.5px; line-height:1.6; }
+  .slide-text b{ color: var(--text); font-weight:600; }
+
+  .mix-visual{ display:flex; align-items:center; gap: 12px; }
+  .mix-swatch{ width:56px; height:56px; border-radius:12px; flex-shrink:0; }
+  .mix-arrow{ color: var(--text-dim); font-size: 20px; }
+
+  .module-nav{ display:flex; gap: 12px; }
+  .module-nav .btn{ flex:1; }
+
+  /* ---------- QUIZ HEADER ---------- */
+  #screen-quiz{ gap: 24px; }
+
+  .quiz-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap: 16px;
+  }
+
+  .progress-wrap{ flex:1; }
+  .progress-label{
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-bottom: 6px;
+    display:flex;
+    justify-content:space-between;
+  }
+  .progress-label .mono{ color: var(--text); font-weight:700; }
+  .progress-track{
+    height: 8px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    overflow:hidden;
+    display:flex;
+  }
+  .progress-seg{
+    flex:1;
+    margin-right: 3px;
+    border-radius: 999px;
+    background: var(--border);
+    transition: background .3s ease;
+  }
+  .progress-seg:last-child{ margin-right:0; }
+  .progress-seg.filled{ background: var(--wheel); }
+
+  .timer-ring{
+    position: relative;
+    width: 52px; height: 52px;
+    flex-shrink:0;
+    border-radius:50%;
+  }
+  .timer-ring svg{ transform: rotate(-90deg); }
+  .timer-ring circle{
+    fill:none;
+    stroke-width: 5;
+  }
+  .timer-track{ stroke: var(--surface-2); }
+  .timer-bar{
+    stroke: var(--orange);
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1s linear, stroke .3s ease;
+  }
+  .timer-num{
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    font-size: 14px; font-weight:700;
+  }
+
+  .question-visual{
+    height: 140px;
+    border-radius: 16px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border: 1px solid var(--border);
+    overflow:hidden;
+    position:relative;
+  }
+
+  .question-text{
+    font-family:'Space Grotesk',sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    line-height:1.35;
+  }
+
+  .options-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .opt-btn{
+    font-family:'Inter',sans-serif;
+    font-size: 14.5px;
+    font-weight:500;
+    padding: 16px 14px;
+    border-radius: 14px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    cursor:pointer;
+    text-align:left;
+    display:flex;
+    align-items:center;
+    gap: 10px;
+    transition: all .15s ease;
+  }
+  .opt-btn:hover:not(:disabled){ border-color: var(--blue); transform: translateY(-1px); }
+  .opt-btn:focus-visible{ outline: 2px solid var(--blue); outline-offset: 2px; }
+  .opt-btn:disabled{ cursor:default; }
+  .opt-swatch{
+    width: 18px; height: 18px;
+    border-radius: 6px;
+    flex-shrink:0;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .opt-btn.correct{
+    background: rgba(76,217,125,0.14);
+    border-color: var(--green);
+  }
+  .opt-btn.incorrect{
+    background: rgba(255,92,92,0.14);
+    border-color: var(--red);
+    animation: shake .3s ease;
+  }
+  @keyframes shake{
+    0%,100%{ transform: translateX(0); }
+    25%{ transform: translateX(-4px); }
+    75%{ transform: translateX(4px); }
+  }
+
+  /* ---------- FEEDBACK ---------- */
+  .feedback{
+    display:none;
+    align-items:center;
+    gap: 14px;
+    padding: 16px 18px;
+    border-radius: 14px;
+    margin-top: auto;
+  }
+  .feedback.show{ display:flex; animation: fadeIn .3s ease; }
+  .feedback.correct{ background: rgba(76,217,125,0.12); border: 1px solid var(--green); }
+  .feedback.incorrect{ background: rgba(255,92,92,0.12); border: 1px solid var(--red); }
+  .fb-icon{
+    width: 34px; height:34px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-weight:700; flex-shrink:0; font-family:'Space Grotesk',sans-serif;
+  }
+  .feedback.correct .fb-icon{ background: var(--green); color:#0c1f12; }
+  .feedback.incorrect .fb-icon{ background: var(--red); color:#2a0d0d; }
+  .fb-text strong{ display:block; font-family:'Space Grotesk',sans-serif; font-size:14px; margin-bottom:2px; }
+  .fb-text p{ font-size: 13px; color: var(--text-dim); }
+  .fb-points{
+    margin-left:auto;
+    font-family:'JetBrains Mono',monospace;
+    font-weight:700;
+    font-size: 13px;
+    white-space:nowrap;
+  }
+  .feedback.correct .fb-points{ color: var(--green); }
+
+  .next-btn{ margin-top: 14px; }
+
+  /* ---------- RESULT ---------- */
+  #screen-result{ align-items:center; justify-content:center; text-align:center; gap:18px; }
+
+  .score-ring{
+    width: 176px; height:176px;
+    position:relative;
+  }
+  .score-ring svg{ transform: rotate(-90deg); }
+  .score-ring circle{ fill:none; stroke-width:12; }
+  .score-track{ stroke: var(--surface-2); }
+  .score-bar{ stroke: url(#scoreGrad); stroke-linecap:round; transition: stroke-dashoffset 1.2s cubic-bezier(.22,1,.36,1); }
+  .score-center{
+    position:absolute; inset:0;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    gap: 2px;
+  }
+  .score-num{ font-family:'JetBrains Mono',monospace; font-size: 34px; font-weight:700; }
+  .score-max{ font-size: 12px; color: var(--text-dim); }
+
+  .result-title{ font-size: 22px; }
+  .result-stars{ font-size: 20px; letter-spacing: 4px; color: var(--border); }
+  .result-stars .lit{ color: var(--orange); }
+  .result-tag{
+    font-size: 13px;
+    color: var(--text-dim);
+    max-width: 320px;
+  }
+
+  .footer-note{
+    text-align:center;
+    color: var(--text-dim);
+    font-size: 11px;
+    padding: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 420px){
+    .screen{ padding: 28px 20px; }
+    .options-grid{ grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- TELA INICIAL -->
+  <div class="screen active" id="screen-start">
+    <div class="wheel-hero" aria-hidden="true"></div>
+    <div class="brand">
+      <h1>ColorQuest</h1>
+      <p>Teste seus conhecimentos de Teoria das Cores<br>em um quiz visual e sonoro.</p>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="btn-learn">Aprender</button>
+      <button class="btn btn-secondary" id="btn-play">Jogar</button>
+      <button class="btn btn-ghost" id="btn-howto">Como jogar</button>
+    </div>
+  </div>
+
+  <!-- TUTORIAL -->
+  <div class="screen" id="screen-tutorial">
+    <h2 style="margin-bottom:4px;">Como jogar</h2>
+    <p style="color:var(--text-dim); font-size:14px; margin-bottom:8px;">10 perguntas visuais sobre cores. Responda rápido para ganhar bônus.</p>
+    <div class="tutorial-steps">
+      <div class="tut-step">
+        <div class="tut-dot" style="background:var(--orange);">1</div>
+        <p><strong>Observe</strong>Cada pergunta mostra uma imagem, paleta ou círculo cromático.</p>
+      </div>
+      <div class="tut-step">
+        <div class="tut-dot" style="background:var(--blue);">2</div>
+        <p><strong>Responda</strong>Você tem 15 segundos por pergunta. Acertar vale +10 pontos.</p>
+      </div>
+      <div class="tut-step">
+        <div class="tut-dot" style="background:var(--violet);">3</div>
+        <p><strong>Bônus</strong>Responder em menos de 10 segundos soma +5 pontos extras.</p>
+      </div>
+      <div class="tut-step">
+        <div class="tut-dot" style="background:var(--green);">4</div>
+        <p><strong>Resultado</strong>Ao final, veja sua pontuação e seu título: Iniciante, Intermediário ou Mestre das Cores.</p>
+      </div>
+    </div>
+    <div class="btn-row" style="max-width:none; margin-top:auto;">
+      <button class="btn btn-primary" id="btn-start-from-tutorial">Começar quiz</button>
+      <button class="btn btn-ghost" id="btn-back-start">Voltar</button>
+    </div>
+  </div>
+
+  <!-- APRENDA (HUB DE MÓDULOS) -->
+  <div class="screen" id="screen-learn">
+    <div class="learn-head">
+      <div>
+        <h2>Aprenda</h2>
+        <p class="learn-sub">Estude cada módulo antes de ir para o quiz.</p>
+      </div>
+      <button class="btn-icon" id="btn-learn-back" aria-label="Voltar">←</button>
+    </div>
+
+    <div class="learn-progress">
+      <div class="learn-progress-label">
+        <span>Progresso</span>
+        <span class="mono" id="learn-progress-count">0/4 módulos</span>
+      </div>
+      <div class="learn-progress-track">
+        <div class="learn-progress-bar" id="learn-progress-bar"></div>
+      </div>
+    </div>
+
+    <div class="module-list" id="module-list"></div>
+
+    <button class="btn btn-primary" id="btn-goto-quiz-from-learn" style="margin-top:auto;">Ir para o quiz</button>
+  </div>
+
+  <!-- CONTEÚDO DO MÓDULO -->
+  <div class="screen" id="screen-module">
+    <div class="module-head">
+      <button class="btn-icon" id="btn-module-back" aria-label="Voltar">←</button>
+      <div class="module-head-title">
+        <span class="module-eyebrow" id="module-eyebrow">Módulo 1</span>
+        <h2 id="module-title">Cores Primárias e Secundárias</h2>
+      </div>
+    </div>
+
+    <div class="slide-dots" id="slide-dots"></div>
+
+    <div class="slide-body">
+      <div class="question-visual" id="module-visual"></div>
+      <h3 id="slide-title">—</h3>
+      <p id="slide-text" class="slide-text">—</p>
+    </div>
+
+    <div class="module-nav">
+      <button class="btn btn-ghost" id="btn-slide-prev">Anterior</button>
+      <button class="btn btn-primary" id="btn-slide-next">Próximo</button>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="screen" id="screen-quiz">
+    <div class="quiz-head">
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>Pergunta <span class="mono" id="q-current">1</span>/<span class="mono" id="q-total">10</span></span>
+          <span class="mono" id="q-score">0 pts</span>
+        </div>
+        <div class="progress-track" id="progress-track"></div>
+      </div>
+      <div class="timer-ring">
+        <svg width="52" height="52">
+          <circle class="timer-track" cx="26" cy="26" r="21"></circle>
+          <circle class="timer-bar" id="timer-bar" cx="26" cy="26" r="21"></circle>
+        </svg>
+        <div class="timer-num mono" id="timer-num">15</div>
+      </div>
+    </div>
+
+    <div class="question-visual" id="question-visual"></div>
+    <div class="question-text" id="question-text">Qual é a cor complementar do azul?</div>
+    <div class="options-grid" id="options-grid"></div>
+
+    <div class="feedback" id="feedback">
+      <div class="fb-icon" id="fb-icon">✔</div>
+      <div class="fb-text">
+        <strong id="fb-title">Correto!</strong>
+        <p id="fb-explain">O laranja é complementar ao azul.</p>
+      </div>
+      <div class="fb-points" id="fb-points">+10</div>
+    </div>
+
+    <button class="btn btn-primary next-btn" id="btn-next" style="display:none;">Próxima</button>
+  </div>
+
+  <!-- RESULTADO -->
+  <div class="screen" id="screen-result">
+    <div class="score-ring">
+      <svg width="176" height="176">
+        <defs>
+          <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ff7a3d"/>
+            <stop offset="55%" stop-color="#b266ff"/>
+            <stop offset="100%" stop-color="#3d9dff"/>
+          </linearGradient>
+        </defs>
+        <circle class="score-track" cx="88" cy="88" r="76"></circle>
+        <circle class="score-bar" id="score-bar" cx="88" cy="88" r="76"></circle>
+      </svg>
+      <div class="score-center">
+        <div class="score-num mono" id="score-num">0</div>
+        <div class="score-max">pontos</div>
+      </div>
+    </div>
+    <h2 class="result-title" id="result-title">Mestre das Cores</h2>
+    <div class="result-stars" id="result-stars">★★★★★</div>
+    <p class="result-tag" id="result-tag">Você domina os fundamentos da Teoria das Cores.</p>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="btn-again">Jogar novamente</button>
+      <button class="btn btn-ghost" id="btn-exit">Sair</button>
+    </div>
+  </div>
+
+  <div class="footer-note">ColorQuest · Projeto de Sistemas Multimídia</div>
+</div>
+
+<script>
+(function(){
+
+  // ---------- MÓDULOS EDUCACIONAIS ----------
+  const modules = [
+    {
+      icon: "🎨", color: "var(--orange)",
+      title: "Cores Primárias e Secundárias",
+      summary: "A base de tudo: as cores que não se misturam e as que nascem delas.",
+      slides: [
+        {
+          title: "Cores Primárias",
+          text: "Vermelho, azul e amarelo são as <b>cores primárias</b>. Elas não podem ser criadas misturando outras cores — são o ponto de partida de toda a teoria das cores.",
+          visual: () => swatchPair(["#ff5c5c","#3d9dff","#ffd23d"])
+        },
+        {
+          title: "Cores Secundárias",
+          text: "Misturando duas primárias em partes iguais, criamos as <b>cores secundárias</b>: azul + amarelo = verde; vermelho + amarelo = laranja; vermelho + azul = roxo.",
+          visual: () => mixVisual("#3d9dff","#ffd23d","#4cd97d")
+        },
+        {
+          title: "Cores Terciárias",
+          text: "Misturando uma primária com a secundária vizinha no círculo, chegamos às <b>cores terciárias</b> — como o laranja-avermelhado ou o azul-esverdeado.",
+          visual: () => mixVisual("#ff5c5c","#ff7a3d","#ff6449")
+        }
+      ]
+    },
+    {
+      icon: "⭕", color: "var(--blue)",
+      title: "O Círculo Cromático",
+      summary: "Como as cores se organizam e por que posição importa.",
+      slides: [
+        {
+          title: "O que é o círculo cromático",
+          text: "O círculo cromático organiza todas as cores em sequência, mostrando como elas se relacionam. Primárias, secundárias e terciárias se distribuem ao redor dele em ordem.",
+          visual: () => wheelVisual()
+        },
+        {
+          title: "Cores Complementares",
+          text: "São cores <b>opostas</b> no círculo, como azul e laranja. Juntas, criam alto contraste — por isso são usadas para destacar elementos importantes.",
+          visual: () => swatchPair(["#3d9dff","#ff7a3d"])
+        },
+        {
+          title: "Cores Análogas",
+          text: "São cores <b>vizinhas</b> no círculo, como vermelho, laranja-avermelhado e laranja. Combinações análogas são suaves e harmoniosas, sem alto contraste.",
+          visual: () => paletteVisual(["#ff5c5c","#ff7a5c","#ff9a3d"])
+        }
+      ]
+    },
+    {
+      icon: "🔺", color: "var(--violet)",
+      title: "Harmonias de Cores",
+      summary: "Fórmulas de combinação usadas em design e arte.",
+      slides: [
+        {
+          title: "Harmonia Complementar",
+          text: "Usa duas cores opostas no círculo. Gera contraste forte e chamativo — ótima para destacar um elemento sobre um fundo.",
+          visual: () => paletteVisual(["#3d9dff","#ff7a3d"])
+        },
+        {
+          title: "Harmonia Triádica",
+          text: "Usa três cores igualmente espaçadas no círculo, como vermelho, amarelo e azul. Resulta em paletas vibrantes e equilibradas.",
+          visual: () => paletteVisual(["#ff5c5c","#ffd23d","#3d9dff"])
+        },
+        {
+          title: "Harmonia Monocromática",
+          text: "Usa apenas variações de <b>uma única cor</b> — tons mais claros (tints) e mais escuros (shades). Cria um visual elegante e coeso.",
+          visual: () => paletteVisual(["#1d3d5c","#3d9dff","#9dcfff"])
+        }
+      ]
+    },
+    {
+      icon: "🧠", color: "var(--green)",
+      title: "Psicologia das Cores",
+      summary: "O que cada cor comunica e como isso é usado no design.",
+      slides: [
+        {
+          title: "Cores Quentes",
+          text: "Vermelho, laranja e amarelo transmitem <b>energia, paixão e alegria</b>. São usadas para chamar atenção e criar urgência — comum em promoções.",
+          visual: () => paletteVisual(["#ff5c5c","#ff7a3d","#ffd23d"])
+        },
+        {
+          title: "Cores Frias",
+          text: "Azul, verde e roxo transmitem <b>calma, confiança e mistério</b>. São muito usadas em marcas de tecnologia e saúde, por passarem segurança.",
+          visual: () => paletteVisual(["#3d9dff","#4cd97d","#b266ff"])
+        },
+        {
+          title: "Na prática",
+          text: "Um designer escolhe cores pensando no <b>sentimento</b> que quer transmitir — não só na estética. Isso é o que o quiz vai testar a seguir!",
+          visual: () => wheelVisual()
+        }
+      ]
+    }
+  ];
+
+  const moduleProgress = modules.map(()=>false);
+  let currentModule = 0;
+  let currentSlide = 0;
+
+  function mixVisual(c1, c2, result){
+    return `<div class="mix-visual">
+      <div class="mix-swatch" style="background:${c1}"></div>
+      <span class="mix-arrow">+</span>
+      <div class="mix-swatch" style="background:${c2}"></div>
+      <span class="mix-arrow">=</span>
+      <div class="mix-swatch" style="background:${result}"></div>
+    </div>`;
+  }
+
+  // ---------- BANCO DE PERGUNTAS ----------
+  // visual: função que retorna innerHTML do bloco .question-visual
+  const questions = [
+    {
+      text: "Qual é a cor complementar do azul?",
+      visual: () => swatchPair(["#3d9dff"]),
+      options: [
+        { label: "Verde", color: "#4cd97d" },
+        { label: "Laranja", color: "#ff7a3d", correct: true },
+        { label: "Roxo", color: "#b266ff" },
+        { label: "Vermelho", color: "#ff5c5c" }
+      ],
+      explain: "O laranja é complementar ao azul — eles ficam em lados opostos do círculo cromático."
+    },
+    {
+      text: "No círculo cromático, qual das cores abaixo é uma cor secundária?",
+      visual: () => wheelVisual(),
+      options: [
+        { label: "Vermelho", color: "#ff5c5c" },
+        { label: "Amarelo", color: "#ffd23d" },
+        { label: "Verde", color: "#4cd97d", correct: true },
+        { label: "Azul", color: "#3d9dff" }
+      ],
+      explain: "Verde é secundária: nasce da mistura de azul e amarelo."
+    },
+    {
+      text: "Essa combinação de cores quentes (vermelho, laranja, amarelo) costuma transmitir qual sentimento?",
+      visual: () => paletteVisual(["#ff5c5c","#ff7a3d","#ffd23d"]),
+      options: [
+        { label: "Calma", color: "#3d9dff" },
+        { label: "Alegria", color: "#ffd23d", correct: true },
+        { label: "Tristeza", color: "#6b7a99" },
+        { label: "Mistério", color: "#5c3d99" }
+      ],
+      explain: "Cores quentes como laranja e amarelo estão associadas à energia e à alegria."
+    },
+    {
+      text: "Essa paleta representa qual harmonia de cores?",
+      visual: () => paletteVisual(["#ff7a3d","#3d9dff"]),
+      options: [
+        { label: "Análoga", color: "#b266ff" },
+        { label: "Complementar", color: "#ff7a3d", correct: true },
+        { label: "Triádica", color: "#4cd97d" },
+        { label: "Monocromática", color: "#a79eb8" }
+      ],
+      explain: "Laranja e azul estão opostos no círculo cromático — harmonia complementar."
+    },
+    {
+      text: "Misturando azul e amarelo (cores primárias), qual cor secundária é formada?",
+      visual: () => swatchPair(["#3d9dff", "#ffd23d"]),
+      options: [
+        { label: "Verde", color: "#4cd97d", correct: true },
+        { label: "Roxo", color: "#b266ff" },
+        { label: "Laranja", color: "#ff7a3d" },
+        { label: "Rosa", color: "#ff5c9d" }
+      ],
+      explain: "Azul + amarelo = verde."
+    },
+    {
+      text: "Uma paleta com tons de vermelho, laranja-avermelhado e vermelho-violeta é um exemplo de harmonia:",
+      visual: () => paletteVisual(["#ff5c5c","#ff7a5c","#ff5c8c"]),
+      options: [
+        { label: "Análoga", color: "#ff5c5c", correct: true },
+        { label: "Complementar", color: "#4cd97d" },
+        { label: "Triádica", color: "#3d9dff" },
+        { label: "Monocromática", color: "#a79eb8" }
+      ],
+      explain: "Cores análogas ficam lado a lado no círculo cromático, gerando harmonia suave."
+    },
+    {
+      text: "Tons escuros de roxo e violeta em uma imagem costumam sugerir qual sensação?",
+      visual: () => paletteVisual(["#3d1d5c","#5c2d8c","#b266ff"]),
+      options: [
+        { label: "Raiva", color: "#ff5c5c" },
+        { label: "Alegria", color: "#ffd23d" },
+        { label: "Mistério", color: "#b266ff", correct: true },
+        { label: "Calma", color: "#3d9dff" }
+      ],
+      explain: "Roxo e violeta são associados a mistério, luxo e espiritualidade."
+    },
+    {
+      text: "Vermelho, amarelo e azul formam uma harmonia:",
+      visual: () => paletteVisual(["#ff5c5c","#ffd23d","#3d9dff"]),
+      options: [
+        { label: "Monocromática", color: "#a79eb8" },
+        { label: "Triádica", color: "#4cd97d", correct: true },
+        { label: "Análoga", color: "#ff7a3d" },
+        { label: "Complementar", color: "#b266ff" }
+      ],
+      explain: "As três cores primárias, igualmente espaçadas no círculo, formam a harmonia triádica."
+    },
+    {
+      text: "Uma paleta feita apenas de variações de claro e escuro de uma única cor é:",
+      visual: () => paletteVisual(["#1d3d5c","#3d9dff","#9dcfff"]),
+      options: [
+        { label: "Monocromática", color: "#3d9dff", correct: true },
+        { label: "Análoga", color: "#b266ff" },
+        { label: "Complementar", color: "#ff7a3d" },
+        { label: "Triádica", color: "#4cd97d" }
+      ],
+      explain: "Monocromática usa apenas tons, tints e shades de uma mesma cor."
+    },
+    {
+      text: "Qual cor é complementar ao vermelho?",
+      visual: () => swatchPair(["#ff5c5c"]),
+      options: [
+        { label: "Verde", color: "#4cd97d", correct: true },
+        { label: "Azul", color: "#3d9dff" },
+        { label: "Amarelo", color: "#ffd23d" },
+        { label: "Roxo", color: "#b266ff" }
+      ],
+      explain: "Vermelho e verde são opostos no círculo cromático."
+    }
+  ];
+
+  function swatchPair(colors){
+    return `<div style="display:flex;gap:10px;">${colors.map(c=>`<div style="width:64px;height:64px;border-radius:12px;background:${c};box-shadow:0 8px 20px -6px ${c}88;"></div>`).join('')}</div>`;
+  }
+  function paletteVisual(colors){
+    return `<div style="display:flex;width:80%;height:64px;border-radius:12px;overflow:hidden;">${colors.map(c=>`<div style="flex:1;background:${c};"></div>`).join('')}</div>`;
+  }
+  function wheelVisual(){
+    return `<div style="width:96px;height:96px;border-radius:50%;background:var(--wheel);box-shadow:0 0 0 4px var(--surface-2);"></div>`;
+  }
+
+  // ---------- ESTADO ----------
+  let order = [];
+  let idx = 0;
+  let score = 0;
+  let timer = null;
+  let timeLeft = 15;
+  let answered = false;
+  const QTIME = 15;
+  const CIRC = 2 * Math.PI * 21;
+
+  // ---------- NAVEGAÇÃO ----------
+  const screens = {
+    start: document.getElementById('screen-start'),
+    tutorial: document.getElementById('screen-tutorial'),
+    learn: document.getElementById('screen-learn'),
+    module: document.getElementById('screen-module'),
+    quiz: document.getElementById('screen-quiz'),
+    result: document.getElementById('screen-result')
+  };
+  function show(name){
+    Object.values(screens).forEach(s=>s.classList.remove('active'));
+    screens[name].classList.add('active');
+  }
+
+  document.getElementById('btn-play').onclick = startGame;
+  document.getElementById('btn-howto').onclick = () => show('tutorial');
+  document.getElementById('btn-back-start').onclick = () => show('start');
+  document.getElementById('btn-start-from-tutorial').onclick = startGame;
+  document.getElementById('btn-again').onclick = startGame;
+  document.getElementById('btn-exit').onclick = () => show('start');
+  document.getElementById('btn-next').onclick = nextQuestion;
+
+  document.getElementById('btn-learn').onclick = () => { show('learn'); renderModuleList(); };
+  document.getElementById('btn-learn-back').onclick = () => show('start');
+  document.getElementById('btn-goto-quiz-from-learn').onclick = startGame;
+  document.getElementById('btn-module-back').onclick = () => { show('learn'); renderModuleList(); };
+  document.getElementById('btn-slide-prev').onclick = () => changeSlide(-1);
+  document.getElementById('btn-slide-next').onclick = () => changeSlide(1);
+
+  // ---------- APRENDA: HUB DE MÓDULOS ----------
+  function renderModuleList(){
+    const list = document.getElementById('module-list');
+    list.innerHTML = '';
+    modules.forEach((m, i)=>{
+      const card = document.createElement('button');
+      card.className = 'module-card' + (moduleProgress[i] ? ' done' : '');
+      card.innerHTML = `
+        <div class="module-icon" style="background:${m.color}33;">${m.icon}</div>
+        <div class="module-info">
+          <strong>Módulo ${i+1} · ${m.title}</strong>
+          <span>${m.summary}</span>
+        </div>
+        <div class="module-check">✓</div>
+      `;
+      card.onclick = () => openModule(i);
+      list.appendChild(card);
+    });
+    const done = moduleProgress.filter(Boolean).length;
+    document.getElementById('learn-progress-count').textContent = `${done}/${modules.length} módulos`;
+    document.getElementById('learn-progress-bar').style.width = (done / modules.length * 100) + '%';
+  }
+
+  function openModule(i){
+    currentModule = i;
+    currentSlide = 0;
+    show('module');
+    renderSlide();
+  }
+
+  function renderSlide(){
+    const m = modules[currentModule];
+    const s = m.slides[currentSlide];
+
+    document.getElementById('module-eyebrow').textContent = `Módulo ${currentModule+1} de ${modules.length}`;
+    document.getElementById('module-title').textContent = m.title;
+    document.getElementById('slide-title').textContent = s.title;
+    document.getElementById('slide-text').innerHTML = s.text;
+    document.getElementById('module-visual').innerHTML = s.visual();
+
+    const dots = document.getElementById('slide-dots');
+    dots.innerHTML = '';
+    m.slides.forEach((_, i)=>{
+      const dot = document.createElement('div');
+      dot.className = 'slide-dot' + (i===currentSlide ? ' active' : i<currentSlide ? ' done' : '');
+      dots.appendChild(dot);
+    });
+
+    document.getElementById('btn-slide-prev').style.visibility = currentSlide===0 ? 'hidden' : 'visible';
+    document.getElementById('btn-slide-next').textContent =
+      currentSlide === m.slides.length-1 ? 'Concluir módulo' : 'Próximo';
+  }
+
+  function changeSlide(dir){
+    const m = modules[currentModule];
+    if(dir > 0 && currentSlide === m.slides.length-1){
+      moduleProgress[currentModule] = true;
+      show('learn');
+      renderModuleList();
+      return;
+    }
+    currentSlide = Math.max(0, Math.min(m.slides.length-1, currentSlide+dir));
+    renderSlide();
+  }
+
+  function startGame(){
+    order = questions.map((q,i)=>i).sort(()=>Math.random()-0.5).slice(0, 10);
+    idx = 0;
+    score = 0;
+    buildProgressTrack();
+    show('quiz');
+    loadQuestion();
+  }
+
+  function buildProgressTrack(){
+    const track = document.getElementById('progress-track');
+    track.innerHTML = '';
+    for(let i=0;i<order.length;i++){
+      const seg = document.createElement('div');
+      seg.className = 'progress-seg';
+      seg.dataset.i = i;
+      track.appendChild(seg);
+    }
+  }
+
+  function loadQuestion(){
+    answered = false;
+    const q = questions[order[idx]];
+    document.getElementById('q-current').textContent = idx+1;
+    document.getElementById('q-total').textContent = order.length;
+    document.getElementById('q-score').textContent = score + ' pts';
+    document.getElementById('question-visual').innerHTML = q.visual();
+    document.getElementById('question-text').textContent = q.text;
+
+    const grid = document.getElementById('options-grid');
+    grid.innerHTML = '';
+    q.options.forEach(opt=>{
+      const btn = document.createElement('button');
+      btn.className = 'opt-btn';
+      btn.innerHTML = `<span class="opt-swatch" style="background:${opt.color}"></span>${opt.label}`;
+      btn.onclick = () => selectAnswer(btn, opt, q);
+      grid.appendChild(btn);
+    });
+
+    document.getElementById('feedback').classList.remove('show','correct','incorrect');
+    document.getElementById('btn-next').style.display = 'none';
+
+    startTimer();
+  }
+
+  function startTimer(){
+    clearInterval(timer);
+    timeLeft = QTIME;
+    updateTimerUI();
+    timer = setInterval(()=>{
+      timeLeft--;
+      updateTimerUI();
+      if(timeLeft <= 0){
+        clearInterval(timer);
+        if(!answered) timeUp();
+      }
+    }, 1000);
+  }
+
+  function updateTimerUI(){
+    const bar = document.getElementById('timer-bar');
+    const frac = timeLeft / QTIME;
+    bar.style.strokeDasharray = CIRC;
+    bar.style.strokeDashoffset = CIRC * (1 - frac);
+    bar.style.stroke = timeLeft <= 5 ? 'var(--red)' : 'var(--orange)';
+    document.getElementById('timer-num').textContent = timeLeft;
+  }
+
+  function timeUp(){
+    answered = true;
+    const q = questions[order[idx]];
+    const grid = document.getElementById('options-grid');
+    [...grid.children].forEach(btn=>{
+      btn.disabled = true;
+      const label = btn.textContent.trim();
+      const opt = q.options.find(o=>o.label===label);
+      if(opt && opt.correct) btn.classList.add('correct');
+    });
+    showFeedback(false, q, 0, true);
+  }
+
+  function selectAnswer(btn, opt, q){
+    if(answered) return;
+    answered = true;
+    clearInterval(timer);
+
+    const grid = document.getElementById('options-grid');
+    [...grid.children].forEach(b=>b.disabled = true);
+
+    let points = 0;
+    if(opt.correct){
+      points = 10;
+      if(timeLeft > (QTIME - 10)) points += 5; // respondeu em menos de 10s
+      btn.classList.add('correct');
+      score += points;
+    } else {
+      btn.classList.add('incorrect');
+      [...grid.children].forEach(b=>{
+        const label = b.textContent.trim();
+        const o = q.options.find(x=>x.label===label);
+        if(o && o.correct) b.classList.add('correct');
+      });
+    }
+    showFeedback(opt.correct, q, points, false);
+  }
+
+  function showFeedback(correct, q, points){
+    const fb = document.getElementById('feedback');
+    fb.classList.add('show', correct ? 'correct' : 'incorrect');
+    document.getElementById('fb-icon').textContent = correct ? '✔' : '✕';
+    document.getElementById('fb-title').textContent = correct ? 'Correto!' : 'Resposta incorreta.';
+    document.getElementById('fb-explain').textContent = q.explain;
+    document.getElementById('fb-points').textContent = correct ? ('+' + points) : '+0';
+    document.getElementById('q-score').textContent = score + ' pts';
+
+    const seg = document.querySelectorAll('.progress-seg')[idx];
+    if(seg) seg.classList.add('filled');
+
+    document.getElementById('btn-next').style.display = 'block';
+  }
+
+  function nextQuestion(){
+    idx++;
+    if(idx >= order.length){
+      finishGame();
+    } else {
+      loadQuestion();
+    }
+  }
+
+  function finishGame(){
+    show('result');
+    const maxPossible = order.length * 15;
+    const pct = Math.max(0, Math.min(100, Math.round((score / (order.length*10)) * 100)));
+
+    document.getElementById('score-num').textContent = score;
+
+    let title, tag, stars;
+    if(pct >= 80){ title='Mestre das Cores'; tag='Você domina os fundamentos da Teoria das Cores.'; stars=5; }
+    else if(pct >= 50){ title='Intermediário'; tag='Bom domínio — continue praticando as harmonias de cor.'; stars=3; }
+    else { title='Iniciante'; tag='Revise os conceitos básicos de cores primárias e complementares.'; stars=1; }
+
+    document.getElementById('result-title').textContent = title;
+    document.getElementById('result-tag').textContent = tag;
+    document.getElementById('result-stars').innerHTML =
+      '★★★★★'.split('').map((s,i)=> i<stars ? '<span class="lit">★</span>' : '★').join('');
+
+    const bar = document.getElementById('score-bar');
+    const circ = 2*Math.PI*76;
+    bar.style.strokeDasharray = circ;
+    bar.style.strokeDashoffset = circ;
+    requestAnimationFrame(()=>{
+      bar.style.strokeDashoffset = circ * (1 - pct/100);
+    });
+  }
+
+})();
+</script>
+</body>
+</html>
