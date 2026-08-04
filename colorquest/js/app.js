@@ -314,4 +314,13 @@ function finishGame(){
     }
   }
 
+  function responderPergunta(alternativaEscolhida) {
+    const estadoAtual = { 
+    perguntaAtual: perguntaAtual,
+    pontuacao: pontuacao
+    };
+
+    localStorage.setItem('meuQuiz_progresso', JSON.stringify(estadoAtual));
+  }
+
 }
