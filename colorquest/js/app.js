@@ -70,6 +70,7 @@ document.getElementById('btn-goto-quiz-from-learn').onclick = startGame;
 document.getElementById('btn-module-back').onclick = () => { show('learn'); renderModuleList(); };
 document.getElementById('btn-slide-prev').onclick = () => changeSlide(-1);
 document.getElementById('btn-slide-next').onclick = () => changeSlide(1);
+document.getElementById('btn-quiz-back').onclick = () => { clearInterval(timer); show('start');};
 
 // ---------- APRENDA: HUB DE MÓDULOS ----------
 function renderModuleList(){
